@@ -4,16 +4,9 @@ library(NMdata)
 library(NMsim)
 library(testthat)
 
-#### need a function to drop NMsimVersion and NMsimTime from table
-fix.time <- function(x){
-    meta.x <- attr(x,"NMsimModTab")
-    ## meta.x$time.call <- as.POSIXct("2020-02-01 00:01:01",tz="UTC")
-    meta.x$NMsimVersion <- NULL
-    meta.x$NMsimTime <- NULL
-    
-    setattr(x,"NMsimModTab",meta.x)
-    invisible(x)
-}
+
+source("fixtime.R")
+
 
 ## NMdataConf(as.fun="data.table")
 ## Need NMdata 0.1.8
@@ -30,7 +23,7 @@ test_that("VarCov simpar",{
     fileRef <- "testReference/NMsim_VarCov_01.rds"
 
     full.dt.sim <- NMcreateDoses(TIME=0, AMT=30,CMT=1) |>
-        addEVID2(TAPD=1:24,CMT=2)
+      NMaddSamples(TAPD=1:24,CMT=2)
 
     file.mod <- "testData/nonmem/xgxr032.mod"
     ## file.mod <- system.file("examples/nonmem/xgxr021.mod",
@@ -75,7 +68,7 @@ test_that("VarCov simpar",{
     fix.time(simpar.res.fast)
     
     expect_equal_to_reference(simpar.res.fast,fileRef)
-}
+    }
 
     if(F){
         ref <- readRDS(fileRef)
