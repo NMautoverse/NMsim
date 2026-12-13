@@ -269,11 +269,11 @@ dt.sim.noid <- as.data.table(dt.sim)[,!("ID")]
 dt.sim.covs <- egdt(dt.sim.noid,covs)
 ```
 
-    ##      data nrows ncols
-    ##    <char> <int> <int>
-    ## 1:    dt1   195    13
-    ## 2:    dt2    10    10
-    ## 3: result  1950    23
+    ## Overview of dimensions of input and output data:
+    ##    data nrows ncols
+    ##     dt1   195    13
+    ##     dt2    10    10
+    ##  result  1950    23
 
 ``` r
 

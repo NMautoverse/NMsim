@@ -30,7 +30,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">NMsim</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0.901</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -64,8 +64,8 @@
                         <h4 data-toc-skip class="author">Philip Delff,
 Boris Grinshpun</h4>
                         
-            <h4 data-toc-skip class="date">November 15, 2026 using NMsim
-0.3.0</h4>
+            <h4 data-toc-skip class="date">December 13, 2026 using NMsim
+0.3.0.901</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/nmautoverse/NMsim/blob/main/vignettes/NMsim-forest.Rmd" class="external-link"><code>vignettes/NMsim-forest.Rmd</code></a></small>
       <div class="d-none name"><code>NMsim-forest.Rmd</code></div>
@@ -516,11 +516,11 @@ scenario gets a full simulation data set.</p>
 <code class="sourceCode R"><span><span class="co">## repeating the doses for all combinations of covariates. Using NMdata::egdt()</span></span>
 <span><span class="va">dt.sim.noid</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/data.table/man/as.data.table.html" class="external-link">as.data.table</a></span><span class="op">(</span><span class="va">dt.sim</span><span class="op">)</span><span class="op">[</span>,<span class="op">!</span><span class="op">(</span><span class="st">"ID"</span><span class="op">)</span><span class="op">]</span></span>
 <span><span class="va">dt.sim.covs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://nmautoverse.github.io/NMdata/reference/egdt.html" class="external-link">egdt</a></span><span class="op">(</span><span class="va">dt.sim.noid</span>,<span class="va">covs</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">##      data nrows ncols</span></span>
-<span><span class="co">##    &lt;char&gt; &lt;int&gt; &lt;int&gt;</span></span>
-<span><span class="co">## 1:    dt1   195    13</span></span>
-<span><span class="co">## 2:    dt2    10    10</span></span>
-<span><span class="co">## 3: result  1950    23</span></span></code></pre>
+<pre><code><span><span class="co">## Overview of dimensions of input and output data:</span></span>
+<span><span class="co">##    data nrows ncols</span></span>
+<span><span class="co">##     dt1   195    13</span></span>
+<span><span class="co">##     dt2    10    10</span></span>
+<span><span class="co">##  result  1950    23</span></span></code></pre>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co">### same thing, the data.table way</span></span>
 <span><span class="co">## dt.sim.covs &lt;- covs[,dt.sim.noid[],by=covs]</span></span>

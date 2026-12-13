@@ -28,7 +28,7 @@ A single path (character string)
 
 ``` r
 library(NMdata)
-#> NMdata 0.2.6. Browse NMdata documentation at
+#> NMdata 0.2.7. Browse NMdata documentation at
 #> https://NMautoverse.github.io/NMdata/
 NMdataConf(path.nonmem = prioritizePaths(c(
   "/opt/NONMEM/nm75/run/nmfe75",

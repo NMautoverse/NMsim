@@ -73,11 +73,11 @@ And now we can use
 ``` r
 
 dat.sim.multiple <- egdt(dat.sim[,!("ID")],data.table(ID=c(1,4,89)))
-#>      data nrows ncols
-#>    <char> <int> <int>
-#> 1:    dt1   171    10
-#> 2:    dt2     3     1
-#> 3: result   513    11
+#> Overview of dimensions of input and output data:
+#>    data nrows ncols
+#>     dt1   171    10
+#>     dt2     3     1
+#>  result   513    11
 setorder(dat.sim.multiple,ID,TIME,EVID)
 ```
 
