@@ -47,8 +47,7 @@ if(FALSE) {
       digests.old <- readRDS(path.digests)
     }
   }
-
-
+  
   ### this should be done a bit differently.
   ## goal: check old md5 against the md5 of the results on file.
 
@@ -95,8 +94,9 @@ if(FALSE) {
   
     
   
-  # Compare digests.
-  ## todo: don't do this if digests.old is missing
+  
+  
+  # Compare digests
   digests.all <- merge(digests.new, digests.old, by = "name", 
                        suffixes = c(".new", ".old"), all = TRUE)
   
@@ -135,6 +135,5 @@ if(FALSE) {
   
   # No changes detected
   list.summary[,recycle := recycle]
-## list(summary=list.summary, digests.new = digests.new, digests.all = digests.all)
   return(list(summary=list.summary, digests.new = digests.new, digests.all = digests.all))
 }

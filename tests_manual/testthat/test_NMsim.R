@@ -2,7 +2,7 @@ library(data.table)
 library(NMdata)
 
 packageVersion("NMdata")
-library(NMsim)
+## library(NMsim)
 library(testthat)
 
 library(devtools)
@@ -29,6 +29,7 @@ setorder(dt.sim.known,ID,TIME,EVID,CMT)
 ## path.nonmem.custom <- "c:/nm75g64/run/nmfe75.bat"
 dir.psn.custom= "/opt/psn"
 
+source("fixtime.R")
 
 identical_cols <- function(x,y){
   cols.x <- colnames(x)
@@ -92,37 +93,6 @@ path.candidates <- c(## metworx
 ## NMdataConf(path.nonmem=path.nonmem)
 
 
-#### need a function to drop NMsimVersion and NMsimTime from table
-
-fix.time <- function(x,extra=NULL){
-  
-  toNull <- c(cc(NMsimVersion,NMsimTime),extra)
-
-  dropcols <- function(dt,toNull){
-    toNull.this <- intersect(toNull,colnames(dt))
-    if(length(dropcols)){
-      dt[,(toNull.this):=NULL]
-    }
-    dt
-  }
-
-  modtab <- attr(x,"NMsimModTab")
-  
-  if(!is.null(modtab)){
-    modtab <- dropcols(modtab,toNull)
-    setattr(x,"NMsimModTab",modtab)
-  }
-  
-  meta.x <- attr(x,"meta")
-  if(!is.null(meta.x)){
-    modtab <- meta.x$models
-    modtab <- dropcols(modtab,toNull)
-    meta.x$models <- modtab
-    setattr(x,"meta",meta.x)
-  }
-
-  invisible(x)
-}
 
 
 
@@ -155,7 +125,7 @@ test_that("basic - default",{
 
   
   ##modTab(simres)
-  simres.nometa <- copy(simres)
+   simres.nometa <- copy(simres)
   unNMsimRes(simres.nometa)
 
   expect_equal_to_reference(simres.nometa,fileRef.noMeta)

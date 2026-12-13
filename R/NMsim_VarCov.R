@@ -166,10 +166,11 @@ NMsim_VarCov <- function(file.sim,file.mod,data.sim,nsims,method.sample="mvrnorm
     }
     
     if(fast){
-        message("fast=TRUE is experimental.")
+        ## message("fast=TRUE is experimental.")
         message("NMsim_VarCov: Inits and output tables")
         ## writing files once instead of twice
 ### create control streams one by one
+      
         ctls.0 <- lapply(unique(path.sim.0),readLines,warn=FALSE)
         ctls <- lapply(ctls.0,function(ctl0){
             res <- newpars[,
