@@ -632,6 +632,7 @@ NMsim <- function(file.mod,data,
   
   ## after definition of wait and wait.exec, wait is used by
   ## NMreadSim(), wait.exec used by NMexec().
+  if(is.null(sge)) sge <- FALSE
   if(missing(wait)) wait <- !sge
   wait.exec <- !sge && wait
   ## If we already wait on the simulation, no reason to wait for
@@ -1103,9 +1104,12 @@ NMsim <- function(file.mod,data,
 
 
         args.this <- all.args.call
-        args.this$file.mod <- x[,unique(file.mod)]
+         args.this$file.mod <- x[,unique(file.mod)]
+               ## don't pay attention to these for recycling assesment
         args.this$recycle <- NULL
         args.this$reuse.results <- NULL
+         args.this$sge <- NULL
+         
          this.file.rds <- x[,unique(path.rds)]
         
           res <- check_need_run(args=args.this,
